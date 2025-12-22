@@ -128,6 +128,52 @@
       </p>
     </section>
 
+    <section>
+      <h2>聯絡我 Contact Me</h2>
+      <form id="contactForm">
+        <p>
+          <label>姓名 Name<br />
+            <input type="text" name="name" required />
+          </label>
+        </p>
+        <p>
+          <label>Email<br />
+            <input type="email" name="email" required />
+          </label>
+        </p>
+        <p>
+          <label>留言 Message<br />
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+        </p>
+        <button type="submit">送出 Submit</button>
+        <p id="formStatus"></p>
+      </form>
+    </section>
+
+    <script>
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const data = new FormData(form);
+
+        fetch('PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE', {
+          method: 'POST',
+          body: data
+        })
+        .then(response => response.text())
+        .then(result => {
+          status.textContent = '已成功送出，謝謝聯絡！';
+          form.reset();
+        })
+        .catch(error => {
+          status.textContent = '送出失敗，請稍後再試';
+        });
+      });
+    </script>
+
     <footer>
       © 2025 Song, Huan-Ni · Web CV
     </footer>
@@ -135,3 +181,4 @@
 </body>
 </html>
 ```
+
